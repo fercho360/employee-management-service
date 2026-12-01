@@ -1,0 +1,15 @@
+# MySQL profile: activate with --spring.profiles.active=mysql
+# (docker-compose.yml already does this).
+# All values can be overridden with environment variables.
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/employeesdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      mode: never
