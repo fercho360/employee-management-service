@@ -1,14 +1,12 @@
 # Employee API
 
 Servicio backend resiliente, seguro y escalable para gestionar una entidad de **Empleado**.
-Prueba técnica para el puesto de Desarrollador Backend Senior (Java).
 
-El servicio expone un API REST versionada (`/api/v1`) con autenticación JWT, validaciones,
-manejo centralizado de errores, documentación OpenAPI/Swagger, pruebas unitarias y de
+El servicio expone un API REST (`/api/v1`) con autenticación JWT, validaciones,
+manejo centralizado de errores, documentación OpenAPI/Swagger, pruebas unitarias, pruebas de
 integración, y despliegue con Docker.
 
-> **Nota:** el código, los identificadores, los comentarios y los mensajes de log están en
-> inglés. Este README está en español para facilitar su lectura al evaluador.
+> **Nota:** Este README está en español para facilitar su lectura al evaluador.
 
 ## Stack
 
@@ -40,7 +38,7 @@ mvn spring-boot:run
 ```
 
 La aplicación arranca en `http://localhost:8080` con la base de datos H2 en memoria
-y 3 empleados de ejemplo precargados.
+y 3 empleados precargados.
 
 También se puede ejecutar el jar construido:
 
@@ -268,39 +266,3 @@ docker-compose.yml         # app (perfil mysql) + mysql:8.0 con healthcheck
 postman/                   # Colección de Postman
 EVIDENCE.md                # Evidencias reales de ejecución (curl + tests)
 ```
-
-## Decisiones tomadas
-
-- **Spring Boot 3.5.16 en lugar de 2.7.x.** El ejercicio pedía 2.7.x o Quarkus, pero
-  3.5.x es la última línea estable de Boot 3 y es el stack de experiencia real
-  (Spring Security 6 con DSL lambda, namespace `jakarta.*`, springdoc-openapi 2.x).
-  La prueba busca valorar experiencia, y 3.5.x lo muestra mejor que una versión
-  de 2022. Java 17 es el piso de Boot 3.
-- **H2 por defecto + perfil MySQL.** H2 en memoria permite levantar la demo sin
-  instalar nada (ideal para la entrevista técnica); el perfil `mysql` con variables
-  de entorno (`MYSQL_URL`, `MYSQL_USER`, `MYSQL_PASSWORD`) cubre el despliegue real
-  con MySQL 8, que es lo que usa `docker-compose.yml`.
-- **JWT stateless con Spring Security 6.** Sin sesiones en servidor (`STATELESS`),
-  CSRF desactivado (API con token), `SecurityFilterChain` con DSL lambda y un
-  `OncePerRequestFilter` que valida el token en cada petición. Las rutas públicas
-  son solo `/auth/**`, la documentación OpenAPI/Swagger, `/actuator/health` y la
-  consola H2 (solo desarrollo local). Las peticiones sin autenticación devuelven
-  401 (no 403) mediante un `HttpStatusEntryPoint`, que es el comportamiento
-  correcto para un API con token.
-- **DTOs separados de la entidad.** `EmployeeRequest` / `EmployeeUpdateRequest` /
-  `EmployeeResponse` (records de Java) desacoplan el contrato del API del modelo
-  de persistencia. El mapeo es manual (sin MapStruct) para mantener el build
-  ligero. `createdAt` nunca se expone como escribible.
-- **POST acepta un objeto o un arreglo.** `spring.jackson.deserialization.accept-single-value-as-array=true`
-  permite que el mismo endpoint cree uno o varios empleados, como pide el ejercicio.
-- **PUT parcial.** `EmployeeUpdateRequest` tiene todos los campos opcionales y el
-  servicio solo aplica los no nulos, sin tocar `createdAt`.
-- **Búsqueda parcial insensible a mayúsculas** con una `@Query` JPQL que compara
-  `firstName`, `paternalLastName` y `maternalLastName`.
-- **Errores consistentes.** `GlobalExceptionHandler` (`@RestControllerAdvice`)
-  devuelve siempre `{timestamp, status, error, message, path}`. Cubre validación
-  de `@RequestBody` (`MethodArgumentNotValidException`) y de argumentos de método
-  (`HandlerMethodValidationException`, que es lo que lanza Spring Framework 6.2
-  para `@Valid @RequestBody List<...>`), 404, 401, 403 y 500.
-- **Git Flow.** Ramas `main` y `develop`; el trabajo se organizó en commits
-  lógicos por funcionalidad.

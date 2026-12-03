@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 
 /**
@@ -46,8 +47,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<ErrorResponse> handleMethodValidation(HandlerMethodValidationException ex,
                                                                 HttpServletRequest request) {
-        // Thrown by Spring Framework 6.1+ when @Valid is applied to a container
-        // argument (e.g. @Valid @RequestBody List<EmployeeRequest>).
         String message = ex.getAllErrors().stream()
                 .map(this::describeError)
                 .collect(Collectors.joining("; "));
@@ -94,7 +93,7 @@ public class GlobalExceptionHandler {
     private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status, String message,
                                                         HttpServletRequest request) {
         ErrorResponse body = new ErrorResponse(
-                LocalDateTime.now(),
+                LocalDateTime.now(ZoneId.systemDefault()),
                 status.value(),
                 status.getReasonPhrase(),
                 message,

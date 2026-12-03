@@ -9,8 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * OpenAPI documentation. Registers a bearer JWT security scheme so the
- * evaluator can authorize from the Swagger UI ("Authorize" button).
+ * OpenAPI documentation. Registers a bearer JWT security scheme from the Swagger UI ("Authorize" button).
  */
 @Configuration
 public class OpenApiConfig {

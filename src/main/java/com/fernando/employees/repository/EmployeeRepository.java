@@ -16,7 +16,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     /**
      * Partial, case-insensitive search by name. Matches against first name,
-     * paternal last name and maternal last name.
+     * paternal last name, and maternal last name.
      */
     @Query("SELECT e FROM Employee e " +
             "WHERE LOWER(e.firstName) LIKE LOWER(CONCAT('%', :name, '%')) " +

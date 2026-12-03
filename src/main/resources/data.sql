@@ -1,5 +1,5 @@
 -- Seed data for the H2 dev profile only (3 sample employees).
--- The mysql profile disables SQL init (see application-mysql.yml).
+-- The mysql profile disables SQL init.
 
 INSERT INTO employees (first_name, middle_name, paternal_last_name, maternal_last_name, age, gender, birth_date, position, created_at, active)
 VALUES ('Carlos', 'Andres', 'Ramirez', 'Lopez', 34, 'MALE', '1991-05-14', 'Backend Developer', CURRENT_TIMESTAMP, true);

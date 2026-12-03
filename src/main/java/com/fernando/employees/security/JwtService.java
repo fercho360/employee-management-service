@@ -13,7 +13,6 @@ import java.util.Date;
 
 /**
  * Stateless JWT handling (jjwt 0.12.x).
- *
  * The signing secret comes from the JWT_SECRET environment variable
  * (see application.yml). It must be at least 32 characters long.
  */

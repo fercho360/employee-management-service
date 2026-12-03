@@ -84,7 +84,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setGender(request.gender());
         employee.setBirthDate(request.birthDate());
         employee.setPosition(request.position());
-        employee.setActive(request.active() != null ? request.active() : true);
+        employee.setActive(request.active() != null && request.active());
         return employee;
     }
 
